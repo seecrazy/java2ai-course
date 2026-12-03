@@ -1,0 +1,98 @@
+/* ============================================================
+   首页:课程地图 / 章节卡片 / 进度
+   ============================================================ */
+.home{max-width:1080px;margin:0 auto;padding:20px 20px 0}
+
+/* ---------- 头部 ---------- */
+.hero{
+  display:flex;align-items:center;gap:28px;
+  padding:34px 38px 30px;margin-top:18px;
+  position:relative;overflow:hidden;
+}
+.hero::after{ /* 角落涂鸦星星 */
+  content:"";position:absolute;right:18px;top:14px;width:46px;height:46px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 L23 15 L36 17 L25 24 L28 37 L20 29 L12 37 L15 24 L4 17 L17 15 Z' fill='none' stroke='%23eeb42c' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;
+  animation:bob 5s ease-in-out infinite;
+}
+.hero-mascot{flex:0 0 150px;height:160px}
+.hero-mascot svg{width:100%;height:100%}
+.hero-body{flex:1;min-width:0}
+.hero-kicker{
+  font-size:13.5px;color:var(--ink-soft);letter-spacing:2px;margin-bottom:8px;
+}
+.hero-title{
+  margin:0 0 12px;font-size:clamp(30px,5vw,44px);line-height:1.15;
+  font-weight:800;letter-spacing:1px;
+}
+.hero-title .hl{color:var(--green)}
+.hero-desc{margin:0 0 16px;font-size:15.5px;line-height:1.8;color:var(--ink);max-width:620px}
+.hero-desc b{color:var(--red)}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hero-stats .tag{background:var(--yellow-soft)}
+.hero-progress{margin-top:16px;font-size:13.5px;color:var(--ink-soft)}
+.hero-progress b{color:var(--green)}
+
+/* ---------- 学习路线图 ---------- */
+.route-section{margin-top:40px}
+.route-section h2,.chapter h2{
+  font-size:22px;margin:0 0 6px;display:flex;align-items:center;gap:10px;
+}
+.route-section .sub,.chapter .sub{
+  color:var(--ink-soft);font-size:13.5px;margin:0 0 18px;
+}
+.route-map{width:100%;height:auto;display:block}
+
+/* ---------- 章节 ---------- */
+.chapter{margin-top:44px}
+.chapter-head{
+  display:flex;align-items:baseline;gap:14px;margin-bottom:6px;
+}
+.chapter-no{
+  font-size:15px;font-weight:700;color:#fff;padding:4px 14px;
+  border:2.5px solid var(--ink);border-radius:var(--wob-c);
+  box-shadow:2px 2px 0 rgba(59,58,53,.18);transform:rotate(-2deg);
+}
+.ep-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px;
+}
+.ep-card{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:16px 18px;color:var(--ink);
+  position:relative;transition:transform .16s ease;
+}
+.ep-card:hover{transform:translateY(-3px) rotate(-.4deg);text-decoration:none}
+.ep-no{
+  flex:0 0 44px;height:44px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:800;border:2.5px solid var(--ink);
+  border-radius:50% 44% 52% 46%;background:var(--yellow-soft);
+  transform:rotate(-3deg);
+}
+.ep-card[data-ch="1"] .ep-no{background:var(--red-soft)}
+.ep-card[data-ch="2"] .ep-no{background:var(--blue-soft)}
+.ep-card[data-ch="3"] .ep-no{background:var(--green-soft)}
+.ep-card[data-ch="4"] .ep-no{background:var(--purple-soft)}
+.ep-card[data-ch="5"] .ep-no{background:var(--yellow-soft)}
+.ep-card-body{flex:1;min-width:0}
+.ep-card-title{font-size:16.5px;font-weight:700;margin-bottom:4px}
+.ep-card-sum{font-size:13px;color:var(--ink-soft);line-height:1.6;margin:0}
+.ep-card-meta{
+  margin-top:8px;font-size:12px;color:var(--ink-soft);
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+}
+.ep-done{
+  color:var(--green);font-weight:700;
+  border:2px solid var(--green);border-radius:999px;padding:1px 10px;background:var(--green-soft);
+}
+.ep-card.coming{opacity:.62;border-style:dashed;box-shadow:none;cursor:default}
+.ep-card.coming:hover{transform:none}
+.ep-card.coming .ep-no{background:var(--paper-2)}
+.coming-badge{
+  font-size:11.5px;color:var(--ink-soft);border:1.5px dashed var(--ink-soft);
+  border-radius:999px;padding:1px 9px;
+}
+
+@media (max-width:640px){
+  .hero{flex-direction:column;text-align:center;padding:26px 20px}
+  .hero-desc{margin-left:auto;margin-right:auto}
+  .hero-stats{justify-content:center}
+}

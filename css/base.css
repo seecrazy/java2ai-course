@@ -1,0 +1,104 @@
+/* ============================================================
+   码上懂 AI — 基础样式(纸张 / 手绘框 / 按钮 / 通用)
+   ============================================================ */
+:root{
+  --paper:#faf6ee;
+  --paper-2:#efe6d2;
+  --card:#fffdf6;
+  --ink:#3b3a35;
+  --ink-soft:#8b867a;
+  --line:#ddd3bd;
+
+  --red:#e0574b;   --red-soft:#fbe3df;
+  --blue:#4a90d9;  --blue-soft:#e0edfa;
+  --green:#57a05e; --green-soft:#e2f0e0;
+  --yellow:#eeb42c;--yellow-soft:#fdf0cf;
+  --purple:#8e6bbf;--purple-soft:#efe7f8;
+  --orange:#ec8b3b;--teal:#3fa8a0;
+
+  /* 手绘歪框:不规则圆角 */
+  --wob-a:255px 15px 225px 15px / 15px 225px 15px 255px;
+  --wob-b:18px 205px 22px 215px / 205px 25px 225px 15px;
+  --wob-c:15px 180px 18px 195px / 185px 14px 200px 16px;
+
+  --font-round:"Yuanti SC","YouYuan","Microsoft YaHei UI","PingFang SC","HarmonyOS Sans SC",system-ui,sans-serif;
+  --font-mono:"Cascadia Code",Consolas,"JetBrains Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font-round);
+  color:var(--ink);
+  background:var(--paper);
+  background-image:radial-gradient(var(--paper-2) 1.1px,transparent 1.2px);
+  background-size:26px 26px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:rgba(238,180,44,.45)}
+
+/* ---------- 手绘卡片 / 按钮 ---------- */
+.sketch-box{
+  background:var(--card);
+  border:2.5px solid var(--ink);
+  border-radius:var(--wob-a);
+  box-shadow:3px 4px 0 rgba(59,58,53,.12);
+}
+.btn{
+  font-family:inherit;
+  font-size:15px;
+  line-height:1;
+  padding:10px 20px;
+  border:2.5px solid var(--ink);
+  background:var(--card);
+  color:var(--ink);
+  border-radius:var(--wob-b);
+  cursor:pointer;
+  box-shadow:2px 3px 0 rgba(59,58,53,.16);
+  transition:transform .15s ease,box-shadow .15s ease;
+  user-select:none;
+}
+.btn:hover{transform:translateY(-2px) rotate(-.6deg)}
+.btn:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(59,58,53,.16)}
+.btn.primary{background:var(--yellow)}
+.btn.small{font-size:13px;padding:7px 14px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.tag{
+  display:inline-block;
+  font-size:12.5px;
+  padding:3px 12px;
+  border:2px solid var(--ink);
+  border-radius:999px 8px 999px 9px;
+  background:var(--card);
+}
+
+/* 手绘下划线(用 SVG 波浪线做背景) */
+.hand-underline{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='8' viewBox='0 0 80 8'%3E%3Cpath d='M2 5 Q10 1 20 5 T38 5 T56 5 T74 5' fill='none' stroke='%23eeb42c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+  background-position:0 100%;
+  background-size:80px 8px;
+  padding-bottom:8px;
+}
+
+/* ---------- 通用动画 ---------- */
+@keyframes bob{
+  0%,100%{transform:translateY(0) rotate(-1deg)}
+  50%{transform:translateY(-8px) rotate(1deg)}
+}
+@keyframes pop-in{
+  0%{opacity:0;transform:scale(.6)}
+  100%{opacity:1;transform:scale(1)}
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer{
+  max-width:1080px;margin:48px auto 32px;padding:0 20px;
+  color:var(--ink-soft);font-size:13px;text-align:center;
+}
+.site-footer .divider{
+  height:0;border-top:2.5px dashed var(--line);margin-bottom:14px;border-radius:50%;
+}
