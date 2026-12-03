@@ -130,6 +130,14 @@ class Timeline {
   next() { this.seek(this.idx + 1); }
   prev() { this.seek(this.idx - 1); }
 
+  /* 从头重看:清场回到 idle,再播可重跑第一段入场动画 */
+  restart() {
+    this.stop();
+    this.idx = 0;
+    this.state = 'idle';
+    this.play();
+  }
+
   setSpeed(v) {
     this.narr.speed = v;
     this.stage.speed = v;

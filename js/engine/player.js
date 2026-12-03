@@ -140,10 +140,11 @@ function renderPlayer(epId, mount) {
   /* 进度条分段:外层为命中区,内层 .bar>.fill 承担视觉 */
   const N = ep.scenes.reduce((s, sc) => s + sc.beats.length, 0);
   const segments = [];
-  /* 用户主动 seek:同时收起结尾卡遮罩 */
+  /* 用户主动 seek:同时收起结尾卡遮罩;封面可见时同步封面提示 */
   function seekFromUI(i) {
     endOverlay.classList.add('hidden');
     tl.seek(i);
+    if (!cover.classList.contains('hidden')) { saved = tl.idx; updateCoverTip(); }
   }
   for (let i = 0; i < N; i++) {
     const seg = h('div', 'progress-seg');
@@ -156,16 +157,26 @@ function renderPlayer(epId, mount) {
   }
 
   /* ---------- 播放控制 ---------- */
-  const saved = Math.min(savedPos, N - 1); /* 断点续播位置 */
+  let saved = Math.min(savedPos, N - 1); /* 断点续播位置 */
+  function updateCoverTip() {
+    const tip = cover.querySelector('.cover-tip');
+    if (tip) tip.innerHTML = (saved > 0
+      ? `从第 ${String(saved + 1).padStart(2, '0')} 段继续`
+      : '点击播放') + ` · 建议打开声音 ${J2A.icon('headphone', 14)}`;
+  }
+  let firstPlayStarted = false;
   async function firstPlay() {
+    if (firstPlayStarted) return;
+    firstPlayStarted = true;
     cover.classList.add('hidden');
     J2A.fx.pop();
-    await narr.probe(); /* 确保首段不因探测未完成而被降级为静音 */
+    try { await narr.probe(); } catch (e) { /* 探测失败按静音模式走 */ }
     tl.play(); /* 启动段已 seek 到 saved */
   }
   cover.addEventListener('click', firstPlay, { once: true });
   bPlay.addEventListener('click', () => {
     if (!cover.classList.contains('hidden')) { firstPlay(); return; }
+    if (firstPlayStarted && tl.state === 'idle') return; /* 探测窗口内忽略 */
     tl.toggle();
   });
   bPrev.addEventListener('click', () => seekFromUI(tl.idx - 1));
@@ -182,7 +193,7 @@ function renderPlayer(epId, mount) {
     card.appendChild(ul);
     const actions = h('div', 'end-actions');
     const replay = h('button', 'btn', J2A.icon('replay', 14) + ' 再看一遍');
-    replay.addEventListener('click', () => { endOverlay.classList.add('hidden'); tl.seek(0); tl.play(); });
+    replay.addEventListener('click', () => { endOverlay.classList.add('hidden'); tl.restart(); });
     actions.appendChild(replay);
     const eps = J2A.catalog.episodes;
     const nextMeta = eps[eps.findIndex(e => e.id === epId) + 1];
@@ -206,8 +217,8 @@ function renderPlayer(epId, mount) {
   const onKey = (e) => {
     if (e.target.closest && e.target.closest('button,select,input')) return;
     if (e.code === 'Space') { e.preventDefault(); bPlay.click(); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); tl.next(); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); tl.prev(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); seekFromUI(tl.idx + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); seekFromUI(tl.idx - 1); }
     else if (e.key === 'Escape') { location.hash = '#/'; }
   };
   window.addEventListener('keydown', onKey);
@@ -232,10 +243,8 @@ function renderPlayer(epId, mount) {
     tl.state = 'idle';
     tl.onUpdate();
   }
-  cover.innerHTML = `<div class="cover-play">${ICONS.play}</div>
-    <div class="cover-tip">${saved > 0
-      ? `从第 ${String(saved + 1).padStart(2, '0')} 段继续`
-      : '点击播放'} · 建议打开声音 ${J2A.icon('headphone', 14)}</div>`;
+  cover.innerHTML = `<div class="cover-play">${ICONS.play}</div><div class="cover-tip"></div>`;
+  updateCoverTip();
 
   narr.probe().then(ok => {
     if (!ok) audioNote.style.display = 'inline-flex';
