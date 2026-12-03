@@ -37,7 +37,7 @@ J2A.registerEpisode({
         });
         /* 生成循环 */
         V.chip(stage, 'g1', { x: 700, y: 96, w: 200, h: 44, text: '已生成:跨平台', bg: '#e2f0e0', size: 14 });
-        V.arrow(stage, 'la', { x1: 800, y1: 146, x2: 800, y2: 186, color: '#8b867a', width: 2.6 });
+        V.arrow(stage, 'la', { x1: 800, y1: 146, x2: 800, y2: 186, color: '#75705f', width: 2.6 });
         V.chip(stage, 'loop', { x: 690, y: 190, w: 220, h: 72, text: '接回去,继续猜\n↻ 自回归循环', bg: '#fdf0cf', size: 13.5 });
         V.baodou(stage, 'bd', { x: 130, y: 120, s: 0.6, mood: 'teach', arm: 'point' });
       },
@@ -165,7 +165,7 @@ J2A.registerEpisode({
           lines: ['要求它「不知道就说不知道」', '重要事实外接知识库(RAG,第 9 集)', '关键输出要做校验'],
         });
         /* 上下文窗口 */
-        V.label(stage, 'ct', { x: 480, y: 425, text: '还有一件事:上下文窗口有限——装不下的对话,它是真的「不记得」', size: 14.5, color: '#8b867a' });
+        V.label(stage, 'ct', { x: 480, y: 425, text: '还有一件事:上下文窗口有限——装不下的对话,它是真的「不记得」', size: 14.5, color: '#75705f' });
       },
       beats: [
         {

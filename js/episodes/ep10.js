@@ -81,7 +81,7 @@ J2A.registerEpisode({
           x: 540, y: 226, w: 396, h: 126, color: 'green', title: '关键分工',
           lines: ['模型只「出参数」,不执行!', '你的 Java 代码收到调用申请,', '校验权限 → 执行 → 把结果还给它'],
         });
-        V.label(stage, 'ft', { x: 480, y: 400, text: '跟「面向接口编程」一个味:声明能力,实现归你', size: 15, color: '#8b867a' });
+        V.label(stage, 'ft', { x: 480, y: 400, text: '跟「面向接口编程」一个味:声明能力,实现归你', size: 15, color: '#75705f' });
       },
       beats: [
         {
@@ -182,7 +182,7 @@ J2A.registerEpisode({
         /* 中心 M× */
         V.blob(stage, 'mcp', { x: 480, y: 210, rx: 84, ry: 84, fill: '#efe7f8', stroke: INK, width: 3.4 });
         V.label(stage, 'mcp-t', { x: 480, y: 202, text: 'MCP', size: 26, weight: 800 });
-        V.label(stage, 'mcp-b', { x: 480, y: 228, text: '协议层', size: 13, color: '#8b867a' });
+        V.label(stage, 'mcp-b', { x: 480, y: 228, text: '协议层', size: 13, color: '#75705f' });
         /* 左:工具 */
         [['🗄️ 数据库', 120, 90], ['🌐 搜索', 120, 330], ['📝 工单系统', 120, 210]].forEach(([lab, x, y], i) => {
           V.chip(stage, 'tl' + i, { x, y, w: 150, h: 50, text: lab, bg: '#e2f0e0', size: 13.5 });
@@ -192,10 +192,10 @@ J2A.registerEpisode({
           V.chip(stage, 'cl' + i, { x, y, w: 170, h: 50, text: lab, bg: '#e0edfa', size: 13.5 });
         });
         [[270, 115, 396, 180], [270, 235, 396, 210], [270, 355, 396, 245]].forEach(([x1, y1, x2, y2], i) => {
-          V.arrow(stage, 'ta' + i, { x1, y1, x2, y2, color: '#8b867a', width: 2.4, head: 0.7 });
+          V.arrow(stage, 'ta' + i, { x1, y1, x2, y2, color: '#75705f', width: 2.4, head: 0.7 });
         });
         [[564, 180, 690, 115], [564, 210, 690, 235], [564, 245, 690, 355]].forEach(([x1, y1, x2, y2], i) => {
-          V.arrow(stage, 'ca' + i, { x1, y1, x2, y2, color: '#8b867a', width: 2.4, head: 0.7 });
+          V.arrow(stage, 'ca' + i, { x1, y1, x2, y2, color: '#75705f', width: 2.4, head: 0.7 });
         });
         V.note(stage, 'n1', {
           x: 150, y: 368, w: 660, h: 78, color: 'green', title: '一次接入,处处可用',

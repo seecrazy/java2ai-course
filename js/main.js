@@ -48,13 +48,14 @@ function renderHome() {
             ${cat.episodes.map(e => `<i${J2A.progress.isDone(e.id) ? ' class="on"' : ''} title="${e.no} ${e.title}"></i>`).join('')}
           </span>
           <span class="progress-text">已看 <b>${done}</b> / ${cat.episodes.length} 集${allDone ? ' · 全部完成!' : ''}</span>
+
         </div>
       </div>
       <div class="hero-stats">
-        <span class="tag">🗺️ 5 站路线</span>
-        <span class="tag">🎬 ${cat.episodes.length} 集动画</span>
-        <span class="tag">☕ Java 视角类比</span>
-        <span class="tag">🔊 有声旁白</span>
+        <span class="tag">${J2A.icon('route')}5 站路线</span>
+        <span class="tag">${J2A.icon('film')}${cat.episodes.length} 集动画</span>
+        <span class="tag">${J2A.icon('coffee')}Java 视角类比</span>
+        <span class="tag">${J2A.icon('sound')}有声旁白</span>
       </div>
     </div>`;
   home.appendChild(hero);
@@ -69,7 +70,7 @@ function renderHome() {
   /* ---- 路线图 ---- */
   const route = document.createElement('section');
   route.className = 'route-section';
-  route.innerHTML = `<h2>🧭 学习路线</h2><p class="sub">五站走完,从地基到深水区——插小旗的是你当前的出发站,点击任意一站跳到对应章节。</p>`;
+  route.innerHTML = `<h2>${J2A.icon('compass', 22)} 学习路线</h2><p class="sub">五站走完,从地基到深水区——插小旗的是你当前的出发站,点击任意一站跳到对应章节。</p>`;
   const routeSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   routeSvg.setAttribute('viewBox', '0 0 1040 235');
   routeSvg.setAttribute('class', 'route-map');
@@ -101,7 +102,7 @@ function renderHome() {
     el('circle', { cx: x, cy: y, r: 26, fill: 'var(--paper)', stroke: 'none' });
     el('text', { x, y: y + 7, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 800, fill: doneAll ? '#a49e8f' : ink }, String(c.id));
     el('text', { x, y: y + 56, 'text-anchor': 'middle', 'font-size': 16.5, 'font-weight': 700, fill: doneAll ? '#a49e8f' : ink }, c.title);
-    el('text', { x, y: y + 76, 'text-anchor': 'middle', 'font-size': 12, fill: '#8b867a' }, `${cat.episodes.filter(e => e.ch === c.id).length} 集`);
+    el('text', { x, y: y + 76, 'text-anchor': 'middle', 'font-size': 12, fill: '#75705f' }, `${cat.episodes.filter(e => e.ch === c.id).length} 集`);
     if (doneAll) {
       el('path', { d: `M${x + 20} ${y - 20} l6 6 l11 -13`, fill: 'none', stroke: '#57a05e', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     }
@@ -148,7 +149,7 @@ function renderHome() {
           <div class="ep-card-title">${e.title}</div>
           <p class="ep-card-sum">${e.summary}</p>
           <div class="ep-card-meta">
-            <span>⏱ ≈${Math.round(e.duration / 60)} 分钟</span>
+            <span class="meta-time">${J2A.icon('clock', 13)}≈${Math.round(e.duration / 60)} 分钟</span>
             ${isDone ? '<span class="ep-done">✓ 已看完</span>' : ''}
             ${ready ? '' : '<span class="coming-badge">制作中…</span>'}
           </div>

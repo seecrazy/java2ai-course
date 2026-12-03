@@ -27,7 +27,7 @@ J2A.registerEpisode({
         /* 同一模型 */
         V.blob(stage, 'model', { x: 480, y: 150, rx: 80, ry: 52, fill: '#efe7f8', stroke: INK, width: 3 });
         V.label(stage, 'model-t', { x: 480, y: 146, text: '同一个模型', size: 17, weight: 700 });
-        V.label(stage, 'model-b', { x: 480, y: 168, text: '能力完全一样', size: 12.5, color: '#8b867a' });
+        V.label(stage, 'model-b', { x: 480, y: 168, text: '能力完全一样', size: 12.5, color: '#75705f' });
         /* 左:差提示 */
         V.chip(stage, 'bq', { x: 60, y: 250, w: 250, h: 46, text: '「写个周报」', bg: '#fbe3df', size: 15 });
         V.arrow(stage, 'a1', { x1: 185, y1: 205, x2: 400, y2: 172, color: '#e0574b', width: 2.8, curve: 0.12 });

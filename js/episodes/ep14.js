@@ -39,8 +39,8 @@ J2A.registerEpisode({
         V.blob(stage, 'space', { x: 480, y: 180, rx: 120, ry: 100, fill: '#e2f0e0', stroke: INK, width: 3 });
         V.label(stage, 'sp-t', { x: 480, y: 176, text: '同一向量空间', size: 15, weight: 800 });
         V.label(stage, 'sp-b', { x: 480, y: 200, text: '猫的图 ≈「一只猫」', size: 12.5, color: '#5c584c' });
-        V.arrow(stage, 'a1', { x1: 310, y1: 150, x2: 366, y2: 165, color: '#8b867a', width: 2.6, head: 0.8 });
-        V.arrow(stage, 'a2', { x1: 694, y1: 140, x2: 598, y2: 160, color: '#8b867a', width: 2.6, head: 0.8 });
+        V.arrow(stage, 'a1', { x1: 310, y1: 150, x2: 366, y2: 165, color: '#75705f', width: 2.6, head: 0.8 });
+        V.arrow(stage, 'a2', { x1: 694, y1: 140, x2: 598, y2: 160, color: '#75705f', width: 2.6, head: 0.8 });
         V.note(stage, 'n1', {
           x: 120, y: 300, w: 720, h: 96, color: 'blue', title: '训练方式:四亿图文对,配对拉近、错配推远',
           lines: ['结果:任意图片和任意文字都能算相似度', '→ 以文搜图、零样本分类、内容审核,全是它'],
@@ -90,10 +90,10 @@ J2A.registerEpisode({
             V.el('path', { d: 'M45 70 Q75 30 105 70 Q75 105 45 70 Z', fill: '#e2f0e0', stroke: '#57a05e', 'stroke-width': 2.4 }, inner);
           }
           V.label(stage, 'fl' + i, { x: x + 75, y: 268, text: lab, size: 12.5, color: '#5c584c' });
-          if (i < 4) V.arrow(stage, 'fa' + i, { x1: x + 152, y1: 175, x2: x + 174, y2: 175, color: '#8b867a', width: 2.4, head: 0.7 });
+          if (i < 4) V.arrow(stage, 'fa' + i, { x1: x + 152, y1: 175, x2: x + 174, y2: 175, color: '#75705f', width: 2.4, head: 0.7 });
         });
         V.chip(stage, 'prompt', { x: 330, y: 296, w: 300, h: 46, text: '提示词:「绿色宝豆,微笑」', bg: '#e0edfa', size: 13.5 });
-        V.label(stage, 'pl', { x: 480, y: 366, text: '提示词 = 导航仪:决定往哪个方向去噪', size: 14, color: '#8b867a' });
+        V.label(stage, 'pl', { x: 480, y: 366, text: '提示词 = 导航仪:决定往哪个方向去噪', size: 14, color: '#75705f' });
         V.note(stage, 'n1', {
           x: 120, y: 366, w: 720, h: 78, color: 'purple', title: '训练:加噪容易,学会去噪',
           lines: ['给干净图逐步加噪声(前向),再让网络学「去掉一点噪」(反向)', '生成 = 从随机噪声出发,重复去噪几十步'],
@@ -131,22 +131,22 @@ J2A.registerEpisode({
         V.label(stage, 't', { x: 480, y: 42, text: '语音,以及「全能选手」', size: 25, weight: 800 });
         /* ASR / TTS */
         V.chip(stage, 's1', { x: 120, y: 100, w: 180, h: 50, text: '🎙️ 语音 ASR', bg: '#e0edfa', size: 14.5 });
-        V.arrow(stage, 'a1', { x1: 304, y1: 125, x2: 356, y2: 125, color: '#8b867a', width: 2.6, head: 0.8 });
+        V.arrow(stage, 'a1', { x1: 304, y1: 125, x2: 356, y2: 125, color: '#75705f', width: 2.6, head: 0.8 });
         V.chip(stage, 's2', { x: 360, y: 100, w: 150, h: 50, text: '文本', bg: '#fffdf6', size: 14.5 });
-        V.arrow(stage, 'a2', { x1: 514, y1: 125, x2: 566, y2: 125, color: '#8b867a', width: 2.6, head: 0.8 });
+        V.arrow(stage, 'a2', { x1: 514, y1: 125, x2: 566, y2: 125, color: '#75705f', width: 2.6, head: 0.8 });
         V.chip(stage, 's3', { x: 570, y: 100, w: 180, h: 50, text: '🔊 语音 TTS', bg: '#e2f0e0', size: 14.5 });
-        V.label(stage, 's-note', { x: 480, y: 180, text: '音频切块 → token → 同一套 Transformer 套路', size: 14, color: '#8b867a' });
+        V.label(stage, 's-note', { x: 480, y: 180, text: '音频切块 → token → 同一套 Transformer 套路', size: 14, color: '#75705f' });
         /* 全能模型 */
         const mods = [['📝 文本', '#e0edfa', 100], ['🖼️ 图像', '#fdf0cf', 310], ['🔊 音频', '#e2f0e0', 520], ['🎬 视频', '#efe7f8', 730]];
         mods.forEach(([lab, bg, x], i) => {
           V.chip(stage, 'm' + i, { x, y: 230, w: 150, h: 54, text: lab, bg, size: 14.5 });
         });
         mods.forEach(([, , x], i) => {
-          V.arrow(stage, 'ma' + i, { x1: x + 75, y1: 288, x2: 480, y2: 340, color: '#8b867a', width: 2.2, head: 0.7 });
+          V.arrow(stage, 'ma' + i, { x1: x + 75, y1: 288, x2: 480, y2: 340, color: '#75705f', width: 2.2, head: 0.7 });
         });
         V.blob(stage, 'uni', { x: 480, y: 380, rx: 150, ry: 44, fill: '#fbe3df', stroke: INK, width: 3 });
         V.label(stage, 'uni-t', { x: 480, y: 376, text: '统一多模态大模型', size: 16.5, weight: 800 });
-        V.label(stage, 'uni-b', { x: 480, y: 398, text: '看图说话 / 看视频答题 / 语音对话', size: 12, color: '#8b867a' });
+        V.label(stage, 'uni-b', { x: 480, y: 398, text: '看图说话 / 看视频答题 / 语音对话', size: 12, color: '#75705f' });
         V.label(stage, 'ft', { x: 480, y: 456, text: '一切皆 token,一切皆 Transformer', size: 15, weight: 700, color: '#8e6bbf' });
       },
       beats: [

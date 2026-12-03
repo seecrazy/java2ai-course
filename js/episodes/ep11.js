@@ -35,9 +35,9 @@ J2A.registerEpisode({
         V.arrow(stage, 'a1', { x1: 478, y1: 185, x2: 506, y2: 185, color: INK, width: 3.4 });
         /* 两大框架 */
         V.chip(stage, 'f1', { x: 200, y: 300, w: 250, h: 60, text: 'Spring AI', bg: '#e2f0e0', size: 19, weight: 700 });
-        V.label(stage, 'f1b', { x: 325, y: 390, text: 'Spring 官方,Boot 无缝集成', size: 13.5, color: '#8b867a' });
+        V.label(stage, 'f1b', { x: 325, y: 390, text: 'Spring 官方,Boot 无缝集成', size: 13.5, color: '#75705f' });
         V.chip(stage, 'f2', { x: 520, y: 300, w: 250, h: 60, text: 'LangChain4j', bg: '#e0edfa', size: 19, weight: 700 });
-        V.label(stage, 'f2b', { x: 645, y: 390, text: '功能全,支持多种模型与记忆', size: 13.5, color: '#8b867a' });
+        V.label(stage, 'f2b', { x: 645, y: 390, text: '功能全,支持多种模型与记忆', size: 13.5, color: '#75705f' });
         V.baodou(stage, 'bd', { x: 480, y: 210, s: 0.55, mood: 'teach' });
       },
       beats: [
@@ -90,9 +90,9 @@ J2A.registerEpisode({
         parts.forEach(([name, desc, bg], i) => {
           const y = 92 + i * 86;
           V.chip(stage, 'p' + i, { x: 580, y, w: 200, h: 50, text: name, bg, size: 13.5 });
-          V.label(stage, 'pd' + i, { x: 800, y: y + 30, text: desc, size: 11.5, anchor: 'middle', color: '#8b867a' });
+          V.label(stage, 'pd' + i, { x: 800, y: y + 30, text: desc, size: 11.5, anchor: 'middle', color: '#75705f' });
         });
-        V.label(stage, 'ft', { x: 305, y: 416, text: '换模型/换向量库 = 换依赖、换配置,代码几乎不动', size: 13.5, color: '#8b867a' });
+        V.label(stage, 'ft', { x: 305, y: 416, text: '换模型/换向量库 = 换依赖、换配置,代码几乎不动', size: 13.5, color: '#75705f' });
       },
       beats: [
         {
@@ -146,7 +146,7 @@ J2A.registerEpisode({
         ];
         steps.forEach(([lab, bg, y], i) => {
           V.chip(stage, 's' + i, { x: 330, y, w: 300, h: 46, text: `${i + 1}. ${lab}`, bg, size: 14 });
-          if (i < 5) V.arrow(stage, 'sa' + i, { x1: 480, y1: y + 48, x2: 480, y2: y + 82, color: '#8b867a', width: 2.4, head: 0.7 });
+          if (i < 5) V.arrow(stage, 'sa' + i, { x1: 480, y1: y + 48, x2: 480, y2: y + 82, color: '#75705f', width: 2.4, head: 0.7 });
         });
         /* 侧注:观测 */
         V.note(stage, 'n1', {

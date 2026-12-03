@@ -61,26 +61,26 @@ J2A.registerEpisode({
         const offSteps = [['📄 文档', '#e0edfa'], ['✂️ 切块', '#fffdf6'], ['🧮 嵌入', '#e2f0e0'], ['🗄️ 向量库', '#fdf0cf']];
         offSteps.forEach(([lab, bg], i) => {
           V.chip(stage, 'os' + i, { x: 60 + i * 112, y: 104, w: 96, h: 52, text: lab, bg, size: 13 });
-          if (i < 3) V.arrow(stage, 'oa' + i, { x1: 60 + i * 112 + 98, y1: 130, x2: 60 + (i + 1) * 112 - 4, y2: 130, color: '#8b867a', width: 2.4, head: 0.7 });
+          if (i < 3) V.arrow(stage, 'oa' + i, { x1: 60 + i * 112 + 98, y1: 130, x2: 60 + (i + 1) * 112 - 4, y2: 130, color: '#75705f', width: 2.4, head: 0.7 });
         });
         /* 在线 */
         V.label(stage, 'on-t', { x: 640, y: 84, text: '在线:每次提问', size: 15.5, weight: 700, color: '#57a05e' });
         V.chip(stage, 'on0', { x: 540, y: 104, w: 110, h: 52, text: '🙋 问题', bg: '#e0edfa', size: 13.5 });
-        V.arrow(stage, 'na1', { x1: 652, y1: 130, x2: 690, y2: 130, color: '#8b867a', width: 2.4, head: 0.7 });
+        V.arrow(stage, 'na1', { x1: 652, y1: 130, x2: 690, y2: 130, color: '#75705f', width: 2.4, head: 0.7 });
         V.chip(stage, 'on1', { x: 694, y: 104, w: 110, h: 52, text: '🧮 嵌入', bg: '#e2f0e0', size: 13.5 });
-        V.arrow(stage, 'na2', { x1: 806, y1: 130, x2: 844, y2: 130, color: '#8b867a', width: 2.4, head: 0.7 });
+        V.arrow(stage, 'na2', { x1: 806, y1: 130, x2: 844, y2: 130, color: '#75705f', width: 2.4, head: 0.7 });
         V.chip(stage, 'on2', { x: 848, y: 104, w: 96, h: 52, text: '🔍 检索', bg: '#fdf0cf', size: 13.5 });
         /* 中部:向量库大盒子 */
         V.roughRect(stage, 'vdb', { x: 330, y: 196, w: 300, h: 74, fill: '#fdf0cf', width: 3 });
         V.label(stage, 'vdb-t', { x: 480, y: 228, text: '向量数据库', size: 17, weight: 800 });
-        V.label(stage, 'vdb-b', { x: 480, y: 252, text: '「按语义查近邻」的新型数据库', size: 12, color: '#8b867a' });
-        V.arrow(stage, 'va1', { x1: 388, y1: 158, x2: 424, y2: 192, color: '#8b867a', width: 2.4, head: 0.7 });
+        V.label(stage, 'vdb-b', { x: 480, y: 252, text: '「按语义查近邻」的新型数据库', size: 12, color: '#75705f' });
+        V.arrow(stage, 'va1', { x1: 388, y1: 158, x2: 424, y2: 192, color: '#75705f', width: 2.4, head: 0.7 });
         V.arrow(stage, 'va2', { x1: 890, y1: 158, x2: 640, y2: 210, color: '#57a05e', width: 2.8, curve: -0.15 });
         /* 检索结果 + 提示拼装 + 生成 */
         V.chip(stage, 'g1', { x: 90, y: 310, w: 220, h: 52, text: '📚 检索到的 3 个片段', bg: '#e2f0e0', size: 13.5 });
-        V.arrow(stage, 'ga1', { x1: 314, y1: 336, x2: 360, y2: 336, color: '#8b867a', width: 2.4, head: 0.7 });
+        V.arrow(stage, 'ga1', { x1: 314, y1: 336, x2: 360, y2: 336, color: '#75705f', width: 2.4, head: 0.7 });
         V.chip(stage, 'g2', { x: 364, y: 310, w: 220, h: 52, text: '🧩 拼进提示词', bg: '#efe7f8', size: 13.5 });
-        V.arrow(stage, 'ga2', { x1: 588, y1: 336, x2: 634, y2: 336, color: '#8b867a', width: 2.4, head: 0.7 });
+        V.arrow(stage, 'ga2', { x1: 588, y1: 336, x2: 634, y2: 336, color: '#75705f', width: 2.4, head: 0.7 });
         V.chip(stage, 'g3', { x: 638, y: 310, w: 220, h: 52, text: '🤖 LLM 生成答案', bg: '#fbe3df', size: 13.5 });
         V.arrow(stage, 'ga3', { x1: 480, y1: 272, x2: 200, y2: 306, color: '#57a05e', width: 2.8, curve: 0.18 });
         V.note(stage, 'n1', {

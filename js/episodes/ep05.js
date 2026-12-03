@@ -38,7 +38,7 @@ J2A.registerEpisode({
         const xs = tokenRow(stage, 'tk', ['小明', '把', '书', '放进', '抽屉', ',', '因为', '它', '太重', '了'], 78, 150, 76, 8);
         V.blob(stage, 'halo-book', { x: xs[2], y: 173, rx: 52, ry: 54, fill: 'none', stroke: '#4a90d9', width: 3.4, n: 14, jit: 3 });
         V.blob(stage, 'halo-drawer', { x: xs[4], y: 173, rx: 52, ry: 54, fill: 'none', stroke: '#e0574b', width: 3.4, n: 14, jit: 3 });
-        V.label(stage, 'q1', { x: 480, y: 262, text: '「重」的主语是书,不是抽屉 —— 你是怎么知道的?', size: 15.5, color: '#8b867a' });
+        V.label(stage, 'q1', { x: 480, y: 262, text: '「重」的主语是书,不是抽屉 —— 你是怎么知道的?', size: 15.5, color: '#75705f' });
         V.note(stage, 'n1', {
           x: 130, y: 310, w: 330, h: 110, color: 'pink', title: '老办法的困境(RNN)',
           lines: ['逐词读过去,读到第 8 个词', '前面的信息早就被冲淡了', '句子一长就「失忆」'],
@@ -221,10 +221,10 @@ J2A.registerEpisode({
           });
           V.label(stage, 'blkl' + i, { x: 725, y: 134 + i * 86, text: lab, size: 14.5, weight: i === 3 ? 700 : 400 });
         });
-        V.arrow(stage, 'up1', { x1: 725, y1: 158, x2: 725, y2: 190, color: '#8b867a', width: 2.4 });
-        V.arrow(stage, 'up2', { x1: 725, y1: 244, x2: 725, y2: 276, color: '#8b867a', width: 2.4 });
-        V.arrow(stage, 'up3', { x1: 725, y1: 330, x2: 725, y2: 362, color: '#8b867a', width: 2.4 });
-        V.label(stage, 'ft', { x: 480, y: 440, text: '理解一层层加深,信息一层层融合', size: 15, color: '#8b867a' });
+        V.arrow(stage, 'up1', { x1: 725, y1: 158, x2: 725, y2: 190, color: '#75705f', width: 2.4 });
+        V.arrow(stage, 'up2', { x1: 725, y1: 244, x2: 725, y2: 276, color: '#75705f', width: 2.4 });
+        V.arrow(stage, 'up3', { x1: 725, y1: 330, x2: 725, y2: 362, color: '#75705f', width: 2.4 });
+        V.label(stage, 'ft', { x: 480, y: 440, text: '理解一层层加深,信息一层层融合', size: 15, color: '#75705f' });
       },
       beats: [
         {

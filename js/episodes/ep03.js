@@ -28,7 +28,7 @@ J2A.registerEpisode({
         const ins = [['免费×3', 120], ['含链接', 235], ['大写标题', 350]];
         ins.forEach(([lab, y], i) => {
           V.chip(stage, 'in' + i, { x: 60, y: y - 18, w: 118, h: 38, text: lab, bg: '#e0edfa', size: 14 });
-          V.label(stage, 'w' + i, { x: 236, y: y - 26, text: ['w₁ = 0.8', 'w₂ = 0.5', 'w₃ = 0.1'][i], size: 13, color: '#8b867a' });
+          V.label(stage, 'w' + i, { x: 236, y: y - 26, text: ['w₁ = 0.8', 'w₂ = 0.5', 'w₃ = 0.1'][i], size: 13, color: '#75705f' });
         });
         ins.forEach(([, y], i) => {
           V.arrow(stage, 'ain' + i, { x1: 182, y1: y, x2: 330, y2: 235 + (i - 1) * 22, color: INK, width: 2.6, curve: 0.05, head: 0.8 });
@@ -36,12 +36,12 @@ J2A.registerEpisode({
         /* 求和圆 */
         V.blob(stage, 'sum', { x: 372, y: 235, rx: 46, ry: 46, fill: '#fffdf6', stroke: INK, width: 3.2 });
         V.label(stage, 'sum-t', { x: 372, y: 230, text: 'Σ 加权求和', size: 13, weight: 700 });
-        V.label(stage, 'sum-b', { x: 372, y: 250, text: '+ b 偏置', size: 12, color: '#8b867a' });
+        V.label(stage, 'sum-b', { x: 372, y: 250, text: '+ b 偏置', size: 12, color: '#75705f' });
         V.arrow(stage, 'a1', { x1: 420, y1: 235, x2: 508, y2: 235, color: INK, width: 2.8 });
         /* 激活函数 */
         V.blob(stage, 'act', { x: 556, y: 235, rx: 50, ry: 46, fill: '#fdf0cf', stroke: INK, width: 3.2 });
         V.label(stage, 'act-t', { x: 556, y: 231, text: '激活函数', size: 13.5, weight: 700 });
-        V.label(stage, 'act-b', { x: 556, y: 250, text: 'f(x)', size: 12, color: '#8b867a' });
+        V.label(stage, 'act-b', { x: 556, y: 250, text: 'f(x)', size: 12, color: '#75705f' });
         const sq = V.shell(stage, 'scurve', 530, 262);
         V.el('path', { d: 'M0 26 Q4 26 10 14 T26 -8', fill: 'none', stroke: '#e0574b', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, sq.fxi);
         V.arrow(stage, 'a2', { x1: 606, y1: 235, x2: 700, y2: 235, color: INK, width: 2.8 });

@@ -133,8 +133,8 @@ J2A.registerEpisode({
         V.el('circle', { cx: 0, cy: 0, r: 15, fill: '#7bb661', stroke: INK, 'stroke-width': 3 }, ball.fxi);
         V.label(stage, 'flag', { x: 480, y: 118, text: '🏆 损失最小', size: 17, weight: 700, color: '#57a05e' });
         V.arrow(stage, 'arr-down', { x1: 480, y1: 140, x2: 480, y2: 175, color: '#57a05e', width: 3 });
-        V.label(stage, 't-lab', { x: 480, y: 428, text: '← 模型参数(比如分界线的斜率)→', size: 14, color: '#8b867a' });
-        V.label(stage, 'y-lab', { x: 120, y: 120, anchor: 'end', text: '损失', size: 15, color: '#8b867a' });
+        V.label(stage, 't-lab', { x: 480, y: 428, text: '← 模型参数(比如分界线的斜率)→', size: 14, color: '#75705f' });
+        V.label(stage, 'y-lab', { x: 120, y: 120, anchor: 'end', text: '损失', size: 15, color: '#75705f' });
         V.note(stage, 'lr1', {
           x: 700, y: 62, w: 232, h: 104, color: 'pink', title: '学习率太大',
           lines: ['一步跨过谷底,来回震荡', '甚至越弹越高,训练发散'],

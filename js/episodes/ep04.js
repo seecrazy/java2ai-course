@@ -27,7 +27,7 @@ J2A.registerEpisode({
         V.chip(stage, 'w1', { x: 380, y: 110, w: 200, h: 52, text: '「国王」', bg: '#e0edfa', size: 20 });
         V.arrow(stage, 'a1', { x1: 480, y1: 170, x2: 480, y2: 225, color: INK, width: 3 });
         V.chip(stage, 'oh', { x: 250, y: 235, w: 460, h: 76, text: '[0,0,0,1,0,0,0,0,0,…,0]', bg: '#f1e9d8', size: 16 });
-        V.label(stage, 'oh-t', { x: 480, y: 345, text: 'one-hot:五万维,只有一个 1', size: 14.5, color: '#8b867a' });
+        V.label(stage, 'oh-t', { x: 480, y: 345, text: 'one-hot:五万维,只有一个 1', size: 14.5, color: '#75705f' });
         V.note(stage, 'n1', {
           x: 90, y: 368, w: 300, h: 100, color: 'pink', title: 'one-hot 的尴尬',
           lines: ['维度爆炸:词表五万,向量五万维', '任意两词距离全相等:「猫」和「狗」', '并不比「猫」和「火箭」更亲近'],
@@ -82,9 +82,9 @@ J2A.registerEpisode({
           x: 700, y: 90, w: 226, h: 150, color: 'blue', title: '向量算术',
           lines: ['国王 − 男人 + 女人', '=(王室+男)−(男)+(女)', '≈ 女王 ✨'],
         });
-        V.label(stage, 'f1', { x: 790, y: 330, text: '🍎 苹果', size: 16, color: '#8b867a' });
-        V.label(stage, 'f2', { x: 790, y: 365, text: '🍌 香蕉', size: 16, color: '#8b867a' });
-        V.label(stage, 'f3', { x: 790, y: 400, text: '它们也彼此靠近', size: 13, color: '#8b867a' });
+        V.label(stage, 'f1', { x: 790, y: 330, text: '🍎 苹果', size: 16, color: '#75705f' });
+        V.label(stage, 'f2', { x: 790, y: 365, text: '🍌 香蕉', size: 16, color: '#75705f' });
+        V.label(stage, 'f3', { x: 790, y: 400, text: '它们也彼此靠近', size: 13, color: '#75705f' });
       },
       beats: [
         {

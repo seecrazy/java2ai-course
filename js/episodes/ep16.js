@@ -131,7 +131,7 @@ J2A.registerEpisode({
           const y = 96 + i * 78;
           V.chip(stage, 'wk' + i, { x: 130, y, w: 120, h: 46, text: wk, bg: '#fdf0cf', size: 14.5 });
           V.chip(stage, 'td' + i, { x: 270, y, w: 340, h: 46, text: todo, bg: '#fffdf6', size: 13.5 });
-          V.label(stage, 'sb' + i, { x: 640, y: y + 29, text: sub, size: 12, color: '#8b867a', anchor: 'start' });
+          V.label(stage, 'sb' + i, { x: 640, y: y + 29, text: sub, size: 12, color: '#75705f', anchor: 'start' });
         });
         V.baodou(stage, 'bd', { x: 800, y: 200, s: 1.0, mood: 'cheer', arm: 'up' });
         V.sparkle(stage, 's1', { x: 700, y: 120, s: 0.9, color: '#eeb42c' });

@@ -75,13 +75,13 @@ J2A.registerEpisode({
         V.roughRect(stage, 'set', { x: 90, y: 100, w: 400, h: 120, fill: '#fffdf6', width: 3 });
         V.label(stage, 'set-t', { x: 290, y: 128, text: '评测集 = 测试用例', size: 15.5, weight: 800 });
         V.label(stage, 'set-d', { x: 290, y: 156, text: '输入(问题)+ 期望(要点/格式)', size: 13 });
-        V.label(stage, 'set-d2', { x: 290, y: 180, text: '从真实 bad case 里持续收集', size: 13, color: '#8b867a' });
+        V.label(stage, 'set-d2', { x: 290, y: 180, text: '从真实 bad case 里持续收集', size: 13, color: '#75705f' });
         /* 打分方式 */
         const scores = [['规则断言', 'JSON schema 校验\n关键词命中', '#e2f0e0'], ['模型裁判', 'LLM as Judge\n按维度打分', '#e0edfa'], ['人工抽检', '金标准\n量小但准', '#fdf0cf']];
         scores.forEach(([name, desc, bg], i) => {
           const y = 90 + i * 100;
           V.chip(stage, 'sc' + i, { x: 540, y, w: 170, h: 48, text: name, bg, size: 14.5 });
-          V.label(stage, 'scd' + i, { x: 800, y: y + 26, text: desc.replace('\n', ' / '), size: 11.5, color: '#8b867a' });
+          V.label(stage, 'scd' + i, { x: 800, y: y + 26, text: desc.replace('\n', ' / '), size: 11.5, color: '#75705f' });
         });
         V.note(stage, 'n1', {
           x: 90, y: 250, w: 400, h: 120, color: 'green', title: '流水线',
@@ -134,7 +134,7 @@ J2A.registerEpisode({
         const olds = [['🗄 缓存', '重复问题命中缓存'], ['🪜 降级', '主模型挂了切备用'], ['🧪 灰度', '新提示先放 5% 流量']];
         olds.forEach(([name, desc], i) => {
           V.chip(stage, 'o' + i, { x: 120 + i * 260, y: 270, w: 160, h: 46, text: name, bg: '#fffdf6', size: 14.5 });
-          V.label(stage, 'od' + i, { x: 200 + i * 260, y: 340, text: desc, size: 12.5, color: '#8b867a' });
+          V.label(stage, 'od' + i, { x: 200 + i * 260, y: 340, text: desc, size: 12.5, color: '#75705f' });
         });
         V.note(stage, 'n1', {
           x: 150, y: 370, w: 660, h: 84, color: 'white', title: '一句话',

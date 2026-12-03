@@ -26,7 +26,7 @@ J2A.registerEpisode({
         V.board(stage, 'board', { x: 170, y: 46, w: 430, h: 250, title: '白板' });
         stage.reveal('board', 'fade');
         V.label(stage, 'title-main', { x: 385, y: 152, text: '码上懂 AI', size: 46, weight: 800, color: INK });
-        V.label(stage, 'title-sub', { x: 385, y: 200, text: 'Java 工程师的全景 AI 动画课', size: 17, color: '#8b867a' });
+        V.label(stage, 'title-sub', { x: 385, y: 200, text: 'Java 工程师的全景 AI 动画课', size: 17, color: '#75705f' });
         V.baodou(stage, 'mascot', { x: 745, y: 165, s: 1.05, mood: 'teach', arm: 'point' });
         V.code(stage, 'code', {
           x: 42, y: 330, w: 352, h: 118, title: 'OrderService.java',
@@ -94,7 +94,7 @@ J2A.registerEpisode({
           x: 620, y: 128, w: 300, h: 128, color: 'blue', title: '本质上',
           lines: ['产品 = LLM + 包装(对话界面、', '工具、检索、产品化体验)'],
         });
-        V.arrow(stage, 'arr1', { x1: 640, y1: 262, x2: 560, y2: 236, color: '#8b867a', width: 2.6, curve: 0.1 });
+        V.arrow(stage, 'arr1', { x1: 640, y1: 262, x2: 560, y2: 236, color: '#75705f', width: 2.6, curve: 0.1 });
       },
       beats: [
         {
@@ -141,13 +141,13 @@ J2A.registerEpisode({
         ];
         V.path(stage, 'route', {
           pts: [[95, 320], [270, 235], [465, 305], [655, 215], [845, 285]],
-          color: '#8b867a', width: 3.5, dash: '1 11', draw: true,
+          color: '#75705f', width: 3.5, dash: '1 11', draw: true,
         });
         stations.forEach((s, i) => {
           V.blob(stage, 'st' + i, { x: s.x, y: s.y, rx: 30, ry: 30, fill: '#fffdf6', stroke: INK, width: 3, n: 12, jit: 2 });
           V.icon(stage, 'st-ic' + i, s.icon, { x: s.x, y: s.y, s: 1.15 });
           V.label(stage, 'st-lab' + i, { x: s.x, y: s.y + 56, text: s.lab, size: 17, weight: 700 });
-          V.label(stage, 'st-sub' + i, { x: s.x, y: s.y + 78, text: s.sub, size: 12.5, color: '#8b867a' });
+          V.label(stage, 'st-sub' + i, { x: s.x, y: s.y + 78, text: s.sub, size: 12.5, color: '#75705f' });
         });
         V.sparkle(stage, 'go', { x: 60, y: 262, s: 0.9, color: '#e0574b' });
         V.baodou(stage, 'walker', { x: 60, y: 350, s: 0.72, mood: 'happy', arm: 'up' });
@@ -217,12 +217,12 @@ J2A.registerEpisode({
         /* 迷你路线 */
         V.path(stage, 'mini-route', {
           pts: [[700, 210], [770, 160], [840, 205], [910, 155]],
-          color: '#8b867a', width: 3, dash: '1 9', draw: true,
+          color: '#75705f', width: 3, dash: '1 9', draw: true,
         });
         [[700, 210], [770, 160], [840, 205], [910, 155]].forEach((p, i) => {
           V.blob(stage, 'mini' + i, { x: p[0], y: p[1], rx: 13, ry: 13, fill: '#fffdf6', stroke: INK, width: 2.4, n: 10, jit: 2 });
         });
-        V.label(stage, 'mini-lab', { x: 805, y: 250, text: '你的五站地图', size: 14, color: '#8b867a' });
+        V.label(stage, 'mini-lab', { x: 805, y: 250, text: '你的五站地图', size: 14, color: '#75705f' });
         V.label(stage, 'banner', { x: 185, y: 330, text: '出发!🚀', size: 42, weight: 800, color: '#e0574b', rotate: -4 });
         V.baodou(stage, 'cheer', { x: 640, y: 330, s: 0.95, mood: 'cheer', arm: 'up' });
         V.sparkle(stage, 'fs1', { x: 330, y: 300, s: 0.9, color: '#eeb42c' });

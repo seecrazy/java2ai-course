@@ -17,8 +17,9 @@
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .player-audio-missing{
-  margin-top:3px;font-size:11.5px;color:#b0791f;background:var(--yellow-soft);
-  border:1.5px dashed var(--yellow);border-radius:8px;padding:1px 10px;display:inline-block;
+  margin-top:3px;font-size:11.5px;color:#8a5d12;background:var(--yellow-soft);
+  border:1.5px dashed var(--yellow);border-radius:8px;padding:2px 10px;
+  display:none;align-items:center;gap:5px;
 }
 
 /* ---------- 舞台 ---------- */
@@ -52,7 +53,7 @@
   animation:bob 3.2s ease-in-out infinite;
 }
 .cover-play svg{width:34px;height:34px;margin-left:5px}
-.cover-tip{font-size:15px;color:var(--ink)}
+.cover-tip{font-size:15px;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
 
 /* ---------- 字幕 ---------- */
 .subtitle-bar{
@@ -67,8 +68,9 @@
 }
 .subtitle-bar.empty{opacity:0;pointer-events:none}
 .subtitle-speaker{
-  flex:0 0 auto;font-size:12px;font-weight:700;padding:2px 9px;margin-top:3px;
+  flex:0 0 auto;font-size:12px;font-weight:700;padding:2px 10px;margin-top:3px;
   border:2px solid var(--ink);border-radius:999px;background:var(--green-soft);
+  display:inline-flex;align-items:center;gap:5px;
 }
 .subtitle-speaker.student{background:var(--blue-soft)}
 .subtitle-text{font-size:16.5px;line-height:1.55;padding-top:1px}
@@ -110,10 +112,15 @@
 .progress-seg.done .fill{width:100%;background:var(--green)}
 .progress-seg.cur .fill{background:repeating-linear-gradient(-45deg,var(--yellow),var(--yellow) 5px,#e7a81f 5px,#e7a81f 10px)}
 
-.speed-ctl{
-  flex:0 0 auto;font-family:inherit;font-size:13.5px;color:var(--ink);
-  border:2px solid var(--ink);border-radius:10px;padding:6px 8px;background:var(--card);cursor:pointer;
+.speed-ctl{flex:0 0 auto;display:flex;gap:5px;align-items:center}
+.speed-btn{
+  font-family:inherit;font-size:12.5px;line-height:1;color:var(--ink);
+  border:2px solid var(--ink);border-radius:10px 5px 11px 6px;
+  padding:7px 9px;background:var(--card);cursor:pointer;
+  transition:transform .12s ease;
 }
+.speed-btn:hover{transform:translateY(-1px)}
+.speed-btn.on{background:var(--yellow);font-weight:700}
 .keyboard-tip{font-size:11.5px;color:var(--ink-soft);width:100%;text-align:right;margin-top:-4px}
 
 /* ---------- 结尾卡 ---------- */

@@ -37,8 +37,7 @@ function renderPlayer(epId, mount) {
   const mid = h('div', 'mid');
   mid.appendChild(h('div', 'player-chapter', `第 ${chapter.id} 章 · ${chapter.title}`));
   mid.appendChild(h('div', 'player-title', `${meta.no} · ${meta.title}`));
-  const audioNote = h('div', 'player-audio-missing', '⏳ 本集旁白音频尚未生成,当前为字幕静音模式');
-  audioNote.style.display = 'none';
+  const audioNote = h('div', 'player-audio-missing', J2A.icon('hourglass', 13) + ' 本集旁白音频尚未生成,当前为字幕静音模式');
   mid.appendChild(audioNote);
   top.appendChild(back); top.appendChild(mid);
   page.appendChild(top);
@@ -50,13 +49,14 @@ function renderPlayer(epId, mount) {
   wrap.appendChild(svg);
 
   const subBar = h('div', 'subtitle-bar empty');
-  const subSpeaker = h('span', 'subtitle-speaker', '🎓 宝豆');
+  const subSpeaker = h('span', 'subtitle-speaker', J2A.icon('grad', 12) + ' 宝豆');
   const subText = h('span', 'subtitle-text', '');
   subBar.appendChild(subSpeaker); subBar.appendChild(subText);
   wrap.appendChild(subBar);
 
+  /* 封面:有断点时呈现「从第 X 段继续」(内容在算出分段数后填充) */
+  const savedPos = J2A.progress.readPos(epId);
   const cover = h('div', 'stage-cover');
-  cover.innerHTML = `<div class="cover-play">${ICONS.play}</div><div class="cover-tip">点击播放 · 建议打开声音 🎧</div>`;
   wrap.appendChild(cover);
   page.appendChild(wrap);
 
@@ -72,15 +72,26 @@ function renderPlayer(epId, mount) {
   meta2.appendChild(beatLabel); meta2.appendChild(totalLabel);
   const track = h('div', 'progress-track');
   zone.appendChild(meta2); zone.appendChild(track);
-  const speedSel = h('select', 'speed-ctl');
+  const speedCtl = h('div', 'speed-ctl');
+  speedCtl.setAttribute('role', 'radiogroup');
+  speedCtl.setAttribute('aria-label', '播放倍速');
   SPEEDS.forEach(s => {
-    const o = document.createElement('option');
-    o.value = String(s); o.textContent = s + 'x';
-    if (s === 1) o.selected = true;
-    speedSel.appendChild(o);
+    const b = h('button', 'speed-btn' + (s === 1 ? ' on' : ''), s + 'x');
+    b.type = 'button';
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', s === 1 ? 'true' : 'false');
+    b.title = s + ' 倍速';
+    b.addEventListener('click', () => {
+      speedCtl.querySelectorAll('.speed-btn').forEach(x => {
+        x.classList.remove('on'); x.setAttribute('aria-checked', 'false');
+      });
+      b.classList.add('on'); b.setAttribute('aria-checked', 'true');
+      tl.setSpeed(s);
+    });
+    speedCtl.appendChild(b);
   });
   controls.appendChild(bPrev); controls.appendChild(bPlay); controls.appendChild(bNext);
-  controls.appendChild(zone); controls.appendChild(speedSel);
+  controls.appendChild(zone); controls.appendChild(speedCtl);
   controls.appendChild(h('div', 'keyboard-tip', '空格 播放/暂停 · ← → 上下一段 · Esc 返回'));
   page.appendChild(controls);
 
@@ -97,7 +108,7 @@ function renderPlayer(epId, mount) {
       if (!text) { subBar.classList.add('empty'); return; }
       subBar.classList.remove('empty');
       subText.textContent = text;
-      subSpeaker.textContent = voice === 'xiaoxiao' ? '🙋 同学' : '🎓 宝豆';
+      subSpeaker.innerHTML = (voice === 'xiaoxiao' ? J2A.icon('student', 12) + ' 同学' : J2A.icon('grad', 12) + ' 宝豆');
       subSpeaker.classList.toggle('student', voice === 'xiaoxiao');
     },
     onUpdate() {
@@ -127,12 +138,11 @@ function renderPlayer(epId, mount) {
   }
 
   /* ---------- 播放控制 ---------- */
+  const saved = Math.min(savedPos, N - 1); /* 断点续播位置 */
   function firstPlay() {
     cover.classList.add('hidden');
     J2A.fx.pop();
-    const saved = Math.min(J2A.progress.readPos(epId), N - 1);
-    if (saved > 0) tl.seek(saved); /* 断点续播 */
-    tl.play();
+    tl.play(); /* 启动段已 seek 到 saved */
   }
   cover.addEventListener('click', firstPlay, { once: true });
   bPlay.addEventListener('click', () => {
@@ -141,7 +151,6 @@ function renderPlayer(epId, mount) {
   });
   bPrev.addEventListener('click', () => tl.prev());
   bNext.addEventListener('click', () => tl.next());
-  speedSel.addEventListener('change', () => tl.setSpeed(parseFloat(speedSel.value)));
 
   /* ---------- 结尾卡 ---------- */
   function showEnd() {
@@ -153,19 +162,19 @@ function renderPlayer(epId, mount) {
     (ep.keyPoints || []).forEach(k => { const li = h('li', ''); li.textContent = k; ul.appendChild(li); });
     card.appendChild(ul);
     const actions = h('div', 'end-actions');
-    const replay = h('button', 'btn', '🔁 再看一遍');
+    const replay = h('button', 'btn', J2A.icon('replay', 14) + ' 再看一遍');
     replay.addEventListener('click', () => { endOverlay.classList.add('hidden'); tl.seek(0); tl.play(); });
     actions.appendChild(replay);
     const eps = J2A.catalog.episodes;
     const nextMeta = eps[eps.findIndex(e => e.id === epId) + 1];
     if (nextMeta && J2A.episodes[nextMeta.id]) {
-      const nb = h('button', 'btn primary', '下一集 ▶ ' + nextMeta.title);
+      const nb = h('button', 'btn primary', J2A.icon('play', 12) + ' 下一集 · ' + nextMeta.title);
       nb.addEventListener('click', () => { location.hash = '#/ep/' + nextMeta.id; });
       actions.appendChild(nb);
     } else if (nextMeta) {
       actions.appendChild(h('span', 'coming-badge', '下一集制作中…'));
     } else {
-      const home = h('button', 'btn primary', '🎓 回课程地图');
+      const home = h('button', 'btn primary', J2A.icon('grad', 14) + ' 回课程地图');
       home.addEventListener('click', () => { location.hash = '#/'; });
       actions.appendChild(home);
     }
@@ -176,7 +185,7 @@ function renderPlayer(epId, mount) {
 
   /* ---------- 键盘 ---------- */
   const onKey = (e) => {
-    if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+    if (e.target.closest && e.target.closest('button,select,input')) return;
     if (e.code === 'Space') { e.preventDefault(); bPlay.click(); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); tl.next(); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); tl.prev(); }
@@ -187,28 +196,26 @@ function renderPlayer(epId, mount) {
   /* ---------- 启动 ---------- */
   window.__tl = tl; window.__narr = narr; /* 走查诊断用 */
   tl.load(ep);
-  /* 预备第一幕画面(不播) */
-  const startScene = ep.scenes[0];
-  stage.clear();
-  startScene.setup(stage);
-  tl.idx = 0;
-  tl.state = 'idle';
-  tl.onUpdate();
+  /* 预备画面:有断点则直接重建到上次的段落,封面/段码与之保持一致 */
+  if (saved > 0) {
+    tl.seek(saved);
+  } else {
+    stage.clear();
+    ep.scenes[0].setup(stage);
+    tl.idx = 0;
+    tl.state = 'idle';
+    tl.onUpdate();
+  }
+  cover.innerHTML = `<div class="cover-play">${ICONS.play}</div>
+    <div class="cover-tip">${saved > 0
+      ? `从第 ${String(saved + 1).padStart(2, '0')} 段继续`
+      : '点击播放'} · 建议打开声音 ${J2A.icon('headphone', 14)}</div>`;
 
   narr.probe().then(ok => {
-    if (!ok) audioNote.style.display = 'inline-block';
+    if (!ok) audioNote.style.display = 'inline-flex';
     const total = narr.totalMs(tl.beats);
     totalLabel.textContent = '≈ ' + Math.round(total / 60000) + ' 分钟';
   });
-
-  /* 断点续播提示 */
-  const saved = J2A.progress.readPos(epId);
-  if (saved > 0) {
-    const resume = h('div', '', '');
-    resume.style.cssText = 'text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:6px';
-    resume.textContent = `已定位到上次看到的第 ${saved + 1} 段`;
-    page.insertBefore(resume, controls);
-  }
 
   return {
     destroy() {

@@ -32,7 +32,7 @@ J2A.registerEpisode({
             text: '📄 ' + b, bg: '#e0edfa', size: 14.5,
           });
         });
-        V.label(stage, 'tt', { x: 300, y: 300, text: '≈ 数万亿 token 的文本', size: 15, color: '#8b867a' });
+        V.label(stage, 'tt', { x: 300, y: 300, text: '≈ 数万亿 token 的文本', size: 15, color: '#75705f' });
         V.arrow(stage, 'a1', { x1: 300, y1: 316, x2: 300, y2: 352, color: INK, width: 3 });
         /* 完形填空 */
         V.roughRect(stage, 'quiz', { x: 130, y: 356, w: 340, h: 64, fill: '#fffdf6', width: 2.8 });
@@ -93,7 +93,7 @@ J2A.registerEpisode({
         rows.forEach(([q, a], i) => {
           const y = 110 + i * 104;
           V.chip(stage, 'q' + i, { x: 90, y, w: 380, h: 42, text: q, bg: '#e0edfa', size: 13.5, });
-          V.arrow(stage, 'qa' + i, { x1: 240, y1: y + 46, x2: 240, y2: y + 58, color: '#8b867a', width: 2.2, head: 0.7 });
+          V.arrow(stage, 'qa' + i, { x1: 240, y1: y + 46, x2: 240, y2: y + 58, color: '#75705f', width: 2.2, head: 0.7 });
           V.chip(stage, 'a' + i, { x: 140, y: y + 52, w: 520, h: 42, text: a, bg: '#e2f0e0', size: 13.5 });
         });
         V.note(stage, 'n1', {
@@ -141,11 +141,11 @@ J2A.registerEpisode({
         /* 奖励模型 + 强化学习 */
         V.blob(stage, 'rm', { x: 260, y: 350, rx: 74, ry: 44, fill: '#fdf0cf', stroke: INK, width: 3 });
         V.label(stage, 'rm-t', { x: 260, y: 346, text: '奖励模型', size: 15.5, weight: 700 });
-        V.label(stage, 'rm-b', { x: 260, y: 366, text: '学会人类偏好', size: 12, color: '#8b867a' });
+        V.label(stage, 'rm-b', { x: 260, y: 366, text: '学会人类偏好', size: 12, color: '#75705f' });
         V.arrow(stage, 'a1', { x1: 340, y1: 350, x2: 440, y2: 350, color: INK, width: 3 });
         V.blob(stage, 'rl', { x: 530, y: 350, rx: 74, ry: 44, fill: '#efe7f8', stroke: INK, width: 3 });
         V.label(stage, 'rl-t', { x: 530, y: 346, text: '强化学习', size: 15.5, weight: 700 });
-        V.label(stage, 'rl-b', { x: 530, y: 366, text: '朝高分回答进化', size: 12, color: '#8b867a' });
+        V.label(stage, 'rl-b', { x: 530, y: 366, text: '朝高分回答进化', size: 12, color: '#75705f' });
         V.arrow(stage, 'a2', { x1: 606, y1: 328, x2: 690, y2: 300, color: '#57a05e', width: 3, curve: 0.2 });
         V.chip(stage, 'model', { x: 660, y: 250, w: 200, h: 44, text: '更讨人喜欢的模型', bg: '#e2f0e0', size: 14 });
         V.note(stage, 'n1', {

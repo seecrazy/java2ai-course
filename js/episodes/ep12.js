@@ -26,10 +26,10 @@ J2A.registerEpisode({
         V.label(stage, 't', { x: 480, y: 42, text: '微调之前,先做选择题', size: 25, weight: 800 });
         /* 决策树 */
         V.chip(stage, 'q0', { x: 350, y: 92, w: 260, h: 48, text: '你的问题是什么类型?', bg: '#e0edfa', size: 15.5 });
-        V.arrow(stage, 'a1', { x1: 420, y1: 140, x2: 290, y2: 182, color: '#8b867a', width: 2.6, head: 0.8 });
-        V.arrow(stage, 'a2', { x1: 540, y1: 140, x2: 670, y2: 182, color: '#8b867a', width: 2.6, head: 0.8 });
-        V.label(stage, 'l1', { x: 310, y: 156, text: '知识 / 事实', size: 13.5, color: '#8b867a' });
-        V.label(stage, 'l2', { x: 630, y: 156, text: '风格 / 行为', size: 13.5, color: '#8b867a' });
+        V.arrow(stage, 'a1', { x1: 420, y1: 140, x2: 290, y2: 182, color: '#75705f', width: 2.6, head: 0.8 });
+        V.arrow(stage, 'a2', { x1: 540, y1: 140, x2: 670, y2: 182, color: '#75705f', width: 2.6, head: 0.8 });
+        V.label(stage, 'l1', { x: 310, y: 156, text: '知识 / 事实', size: 13.5, color: '#75705f' });
+        V.label(stage, 'l2', { x: 630, y: 156, text: '风格 / 行为', size: 13.5, color: '#75705f' });
         V.note(stage, 'rag', {
           x: 100, y: 186, w: 340, h: 128, color: 'green', title: '→ 用 RAG',
           lines: ['文档频繁更新、需要出处', '新员工手册、产品 FAQ、工单库', '改文档立刻生效,零训练成本'],
@@ -118,7 +118,7 @@ J2A.registerEpisode({
         /* W 大矩阵 */
         V.roughRect(stage, 'W', { x: 130, y: 120, w: 200, h: 200, fill: '#e0edfa', width: 3 });
         V.label(stage, 'W-t', { x: 230, y: 226, text: 'W 原权重', size: 18, weight: 800 });
-        V.label(stage, 'W-b', { x: 230, y: 252, text: '🔒 冻结,不动', size: 13, color: '#8b867a' });
+        V.label(stage, 'W-b', { x: 230, y: 252, text: '🔒 冻结,不动', size: 13, color: '#75705f' });
         /* + 号 */
         V.label(stage, 'plus', { x: 400, y: 228, text: '+', size: 34, weight: 800 });
         /* B·A 两个窄条 */
@@ -132,7 +132,7 @@ J2A.registerEpisode({
         V.label(stage, 'eq', { x: 720, y: 228, text: '=', size: 30, weight: 800 });
         V.roughRect(stage, 'W2', { x: 760, y: 120, w: 160, h: 200, fill: '#fdf0cf', width: 3 });
         V.label(stage, 'W2-t', { x: 840, y: 216, text: '等效新权重', size: 15.5, weight: 800 });
-        V.label(stage, 'W2-b', { x: 840, y: 242, text: 'W + BA', size: 13, color: '#8b867a' });
+        V.label(stage, 'W2-b', { x: 840, y: 242, text: 'W + BA', size: 13, color: '#75705f' });
         V.note(stage, 'n1', {
           x: 110, y: 386, w: 360, h: 104, color: 'green', title: '数学直觉',
           lines: ['微调引起的变化,其实「维度很低」', '一个大矩阵的改动,可以用两个', '瘦长矩阵的乘积来近似'],
