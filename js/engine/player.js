@@ -117,21 +117,24 @@ function renderPlayer(epId, mount) {
       segments.forEach((seg, i) => {
         seg.classList.toggle('done', i < p.idx);
         seg.classList.toggle('cur', i === p.idx && tl.state !== 'idle');
-        if (i < p.idx) seg.firstChild.style.width = '100%';
-        else if (i === p.idx) seg.firstChild.style.width = (p.inBeat * 100).toFixed(1) + '%';
-        else seg.firstChild.style.width = '0%';
+        const fill = seg.querySelector('.fill');
+        if (i < p.idx) fill.style.width = '100%';
+        else if (i === p.idx) fill.style.width = (p.inBeat * 100).toFixed(1) + '%';
+        else fill.style.width = '0%';
       });
       bPlay.innerHTML = tl.state === 'playing' ? ICONS.pause : ICONS.play;
     },
     onEnd() { showEnd(); },
   });
 
-  /* 进度条分段 */
+  /* 进度条分段:外层为命中区,内层 .bar>.fill 承担视觉 */
   const N = ep.scenes.reduce((s, sc) => s + sc.beats.length, 0);
   const segments = [];
   for (let i = 0; i < N; i++) {
     const seg = h('div', 'progress-seg');
-    seg.appendChild(h('div', 'fill'));
+    const bar = h('div', 'bar');
+    bar.appendChild(h('div', 'fill'));
+    seg.appendChild(bar);
     seg.addEventListener('click', () => tl.seek(i));
     track.appendChild(seg);
     segments.push(seg);

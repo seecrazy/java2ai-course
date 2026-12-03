@@ -101,6 +101,24 @@ a:hover{text-decoration:underline}
   100%{opacity:1;transform:scale(1)}
 }
 
+/* ---------- 可访问性 ---------- */
+/* 减少动态效果:停掉装饰性循环动画与入场弹跳,保留淡入 */
+@media (prefers-reduced-motion: reduce){
+  .hero::after,.cover-play,.fx-wiggle,.fx-float,.fx-bob,.fx-blink,.fx-spin,.route-flag{
+    animation:none!important;
+  }
+  .fx-pop,.fx-fade,.fx-drop,.fx-slide-l,.fx-slide-r,.fx-grow{
+    animation-duration:.01s!important;
+  }
+  html{scroll-behavior:auto}
+}
+/* 键盘焦点:手绘黄笔圈 */
+:focus-visible{
+  outline:3px solid var(--yellow);
+  outline-offset:2px;
+  border-radius:6px;
+}
+
 /* ---------- 页脚 ---------- */
 .site-footer{
   max-width:1080px;margin:48px auto 32px;padding:0 20px;

@@ -99,17 +99,23 @@
   margin-bottom:5px;
 }
 .progress-track{
-  position:relative;display:flex;gap:3px;height:16px;align-items:center;cursor:pointer;
+  position:relative;display:flex;gap:3px;height:26px;align-items:center;cursor:pointer;
 }
-.progress-seg{
-  flex:1;height:9px;border:1.5px solid var(--ink-soft);
-  border-radius:6px;background:var(--paper-2);overflow:hidden;position:relative;
+/* 分段 = 26px 高的命中区,内部 9px 细芯承担视觉(窄屏触摸友好) */
+.progress-seg{flex:1;height:100%;position:relative}
+.progress-seg .bar{
+  position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);
+  height:9px;border:1.5px solid var(--ink-soft);
+  border-radius:6px;background:var(--paper-2);overflow:hidden;
 }
+/* 扩大分段触摸/点击命中区(窄屏友好) */
+.progress-seg::after{content:"";position:absolute;inset:-9px -4px}
 .progress-seg .fill{
   position:absolute;inset:0;width:0%;
   background:repeating-linear-gradient(-45deg,var(--yellow),var(--yellow) 5px,#e7a81f 5px,#e7a81f 10px);
 }
 .progress-seg.done .fill{width:100%;background:var(--green)}
+.progress-seg.cur .bar{border-color:var(--ink)}
 .progress-seg.cur .fill{background:repeating-linear-gradient(-45deg,var(--yellow),var(--yellow) 5px,#e7a81f 5px,#e7a81f 10px)}
 
 .speed-ctl{flex:0 0 auto;display:flex;gap:5px;align-items:center}
