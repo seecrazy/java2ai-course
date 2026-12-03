@@ -94,6 +94,21 @@ class Narration {
     const speed = this.speed;
     const useFile = this.available;
 
+    /* 估时句柄:带 pause 感知的进度,供进度条使用 */
+    const timerProgress = () => {
+      const dur = estimateMs(text) / speed;
+      let elapsed = 0;
+      let last = performance.now();
+      let pausedAt = null;
+      return {
+        handle: {
+          progress: () => Math.min(1, (pausedAt !== null ? elapsed : elapsed + (performance.now() - last)) / dur),
+          _onPause() { if (pausedAt === null) { elapsed += performance.now() - last; pausedAt = performance.now(); } },
+          _onResume() { if (pausedAt !== null) { last = performance.now(); pausedAt = null; } },
+        },
+      };
+    };
+
     if (useFile) {
       const audio = this._get(i);
       audio.playbackRate = speed;
@@ -106,23 +121,28 @@ class Narration {
         audio.play().catch(() => {
           /* 自动播放被拦截:降级为估时静音 */
           handle.kind = 'timer';
+          handle.audio = null;
+          const tp = timerProgress();
+          Object.assign(handle, tp.handle);
           handle.timer = stage.after(estimateMs(text) / speed, () => resolve('fallback'));
         });
       });
-      handle.pause = () => audio.pause();
-      handle.resume = () => { audio.play().catch(() => {}); };
+      handle.pause = () => { audio.pause(); handle._onPause && handle._onPause(); };
+      handle.resume = () => { audio.play().catch(() => {}); handle._onResume && handle._onResume(); };
       this._cur = handle;
       return handle;
     }
 
     /* 静音字幕模式:舞台可暂停计时器 */
     const handle = { kind: 'timer', stopped: false };
+    const tp = timerProgress();
+    Object.assign(handle, tp.handle);
     handle.promise = new Promise(resolve => {
       handle._resolve = resolve;
       handle.timer = stage.after(estimateMs(text) / speed, () => resolve('silent'));
     });
-    handle.pause = () => {}; /* 计时器随 stage.pause 暂停 */
-    handle.resume = () => {};
+    handle.pause = () => { handle._onPause(); }; /* 计时器随 stage.pause 暂停 */
+    handle.resume = () => { handle._onResume(); };
     this._cur = handle;
     return handle;
   }

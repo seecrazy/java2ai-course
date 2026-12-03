@@ -223,7 +223,8 @@ J2A.registerEpisode({
           V.blob(stage, 'mini' + i, { x: p[0], y: p[1], rx: 13, ry: 13, fill: '#fffdf6', stroke: INK, width: 2.4, n: 10, jit: 2 });
         });
         V.label(stage, 'mini-lab', { x: 805, y: 250, text: '你的五站地图', size: 14, color: '#75705f' });
-        V.label(stage, 'banner', { x: 185, y: 330, text: '出发!🚀', size: 42, weight: 800, color: '#e0574b', rotate: -4 });
+        V.label(stage, 'banner', { x: 172, y: 330, text: '出发!', size: 42, weight: 800, color: '#e0574b', rotate: -4 });
+        V.arrow(stage, 'launch', { x1: 262, y1: 332, x2: 324, y2: 292, color: '#e0574b', width: 5, head: 1.5, curve: 0.2 });
         V.baodou(stage, 'cheer', { x: 640, y: 330, s: 0.95, mood: 'cheer', arm: 'up' });
         V.sparkle(stage, 'fs1', { x: 330, y: 300, s: 0.9, color: '#eeb42c' });
         V.sparkle(stage, 'fs2', { x: 470, y: 350, s: 0.7, color: '#57a05e' });
@@ -257,6 +258,7 @@ J2A.registerEpisode({
               stage.reveal('cheer', 'pop'); stage.cls('cheer', 'fx-bob');
               stage.reveal('banner', 'pop'); J2A.fx.ding();
             });
+            stage.after(1500, () => stage.reveal('launch', 'pop'));
             [['fs1', 1400], ['fs2', 1700], ['fs3', 2000]].forEach(([id, t]) =>
               stage.after(t, () => { stage.reveal(id, 'pop'); stage.cls(id, 'fx-float'); }));
           },

@@ -49,6 +49,7 @@ python tools/gen_audio.py ep03 --list  # 只看旁白文本
 ├── css/                    # base / home / player / vocab(手绘组件样式)
 ├── js/
 │   ├── catalog.js          # 5 章 16 集元数据 + localStorage 进度
+│   ├── icons.js            # UI 手绘线性 SVG 图标库(J2A.icon)
 │   ├── main.js             # 路由 + 首页课程路线图
 │   ├── engine/
 │   │   ├── stage.js        # SVG 舞台:显隐/入场动效/可暂停补间(含后台看门狗)

@@ -10,6 +10,10 @@ const fx = {
   ctx: null,
   master: null,
   enabled: true,
+  _sup: 0, /* 静音计数:>0 时抑制所有合成音效(如 seek 的 instant 重建) */
+
+  suppress(on) { this._sup = Math.max(0, this._sup + (on ? 1 : -1)); },
+  _ok() { return this.enabled && this._sup === 0; },
 
   _ensure() {
     if (!this.ctx) {
@@ -33,7 +37,7 @@ const fx = {
 
   /* 叮:敲黑板 / 重点 */
   ding() {
-    if (!this.enabled || !this._ensure()) return;
+    if (!this._ok() || !this._ensure()) return;
     const c = this.ctx, t = c.currentTime;
     [1318.5, 1975.5].forEach((f, i) => {
       const o = c.createOscillator(), g = c.createGain();
@@ -46,7 +50,7 @@ const fx = {
 
   /* 啵:元素弹出 */
   pop() {
-    if (!this.enabled || !this._ensure()) return;
+    if (!this._ok() || !this._ensure()) return;
     const c = this.ctx, t = c.currentTime;
     const o = c.createOscillator(), g = c.createGain();
     o.type = 'sine';
@@ -59,7 +63,7 @@ const fx = {
 
   /* 嗖:转场 / 滑入 */
   whoosh() {
-    if (!this.enabled || !this._ensure()) return;
+    if (!this._ok() || !this._ensure()) return;
     const c = this.ctx, t = c.currentTime;
     const len = Math.floor(c.sampleRate * 0.32);
     const buf = c.createBuffer(1, len, c.sampleRate);
@@ -77,7 +81,7 @@ const fx = {
 
   /* 沙沙:粉笔写字 */
   chalk() {
-    if (!this.enabled || !this._ensure()) return;
+    if (!this._ok() || !this._ensure()) return;
     const c = this.ctx, t = c.currentTime;
     const len = Math.floor(c.sampleRate * 0.14);
     const buf = c.createBuffer(1, len, c.sampleRate);
@@ -92,7 +96,7 @@ const fx = {
 
   /* 嗒:轻点 */
   tick() {
-    if (!this.enabled || !this._ensure()) return;
+    if (!this._ok() || !this._ensure()) return;
     const c = this.ctx, t = c.currentTime;
     const o = c.createOscillator(), g = c.createGain();
     o.type = 'triangle'; o.frequency.value = 900;

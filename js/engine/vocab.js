@@ -133,27 +133,27 @@ const V = {
     if (o.draw) p.setAttribute('pathLength', '1');
     return p;
   },
-  arrow(stage, id, o) { /* 手绘箭头:三次贝塞尔 + 手画箭头头 */
+  arrow(stage, id, o) { /* 手绘箭头:三次贝塞尔 + 手画箭头头(局部坐标,原点=起点) */
     const { fxi } = V.shell(stage, id, o.x1, o.y1);
-    const dx = o.x2 - o.x1, dy = o.y2 - o.y1;
-    const len = Math.hypot(dx, dy) || 1;
-    const nx = -dy / len, ny = dx / len; /* 法线 */
+    const x2 = o.x2 - o.x1, y2 = o.y2 - o.y1; /* 外层 g 已平移到 (x1,y1),内部用相对坐标 */
+    const len = Math.hypot(x2, y2) || 1;
+    const nx = -y2 / len, ny = x2 / len; /* 法线 */
     const c = o.curve === undefined ? 0.16 : o.curve;
-    const c1x = o.x1 + dx * 0.3 + nx * len * c, c1y = o.y1 + dy * 0.3 + ny * len * c;
-    const c2x = o.x2 - dx * 0.3 + nx * len * c, c2y = o.y2 - dy * 0.3 + ny * len * c;
+    const c1x = x2 * 0.3 + nx * len * c, c1y = y2 * 0.3 + ny * len * c;
+    const c2x = x2 * 0.7 + nx * len * c, c2y = y2 * 0.7 + ny * len * c;
     const p = V.el('path', {
-      d: `M${o.x1} ${o.y1} C${c1x} ${c1y} ${c2x} ${c2y} ${o.x2} ${o.y2}`,
+      d: `M0 0 C${c1x} ${c1y} ${c2x} ${c2y} ${x2} ${y2}`,
       fill: 'none', stroke: o.color || INK, 'stroke-width': o.width || 3,
       ...(o.dash ? { 'stroke-dasharray': o.dash } : {}),
     }, fxi);
     if (o.draw) { p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1'; p.style.strokeDashoffset = '1'; }
     /* 箭头头:终点切线方向 */
-    const ang = Math.atan2(o.y2 - c2y, o.x2 - c2x) * 180 / Math.PI;
+    const ang = Math.atan2(y2 - c2y, x2 - c2x) * 180 / Math.PI;
     const hs = o.head || 1;
     V.el('path', {
       d: 'M0 0 L-12 -5.5 L-9.5 0 L-12 5.5 Z',
       fill: o.color || INK, stroke: o.color || INK, 'stroke-width': 1.5,
-      transform: `translate(${o.x2} ${o.y2}) rotate(${ang}) scale(${hs})`,
+      transform: `translate(${x2} ${y2}) rotate(${ang}) scale(${hs})`,
     }, fxi);
     return fxi;
   },

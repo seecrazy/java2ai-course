@@ -158,6 +158,14 @@ class Stage {
     Array.from(this.timers).forEach(t => t.cancel());
   }
 
+  /* 彻底销毁:取消(不触发回调)所有补间/计时器,含 rAF 与看门狗 interval */
+  dispose() {
+    Array.from(this.tweens).forEach(t => t.cancel());
+    Array.from(this.timers).forEach(t => t.cancel());
+    this.tweens.clear();
+    this.timers.clear();
+  }
+
   /* --- 延时 / 补间(instant 模式下立即执行) --- */
   after(ms, fn) {
     if (this.instant) { fn(); return { cancel() {}, finish() {} }; }

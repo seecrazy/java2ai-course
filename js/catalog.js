@@ -63,14 +63,18 @@ J2A.registerEpisode = function (def) {
   def.duration = def.duration || 200;
 };
 
-/* localStorage 进度工具 */
+/* localStorage 进度工具(所有访问均容错:隐私模式/被禁时不影响功能) */
 J2A.progress = {
   key: 'j2a:done',
   _read() { try { return JSON.parse(localStorage.getItem(this.key) || '{}'); } catch (e) { return {}; } },
   isDone(id) { return !!this._read()[id]; },
   markDone(id) { const d = this._read(); d[id] = Date.now(); try { localStorage.setItem(this.key, JSON.stringify(d)); } catch (e) {} },
-  count() { return Object.keys(this._read()).length; },
+  count() {
+    const ids = Object.keys(this._read());
+    const known = new Set((J2A.catalog.episodes || []).map(e => e.id));
+    return ids.filter(id => known.has(id)).length; /* 过滤陈旧 id */
+  },
   posKey(id) { return 'j2a:pos:' + id; },
   savePos(id, beat) { try { localStorage.setItem(this.posKey(id), String(beat)); } catch (e) {} },
-  readPos(id) { const v = parseInt(localStorage.getItem(this.posKey(id)), 10); return isNaN(v) ? 0 : v; },
+  readPos(id) { try { const v = parseInt(localStorage.getItem(this.posKey(id)), 10); return isNaN(v) ? 0 : v; } catch (e) { return 0; } },
 };

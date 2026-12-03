@@ -37,10 +37,12 @@ const P = {
 
 /* icon(name, size) → 内联 svg 字符串 */
 J2A.icon = function (name, size) {
+  const body = P[name];
+  if (!body) { console.warn('[icons] unknown icon:', name); return ''; }
   const s = size || 14;
   return '<svg class="ui-icon" viewBox="0 0 24 24" width="' + s + '" height="' + s
     + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-    + P[name] + '</svg>';
+    + body + '</svg>';
 };
 J2A.ICONS = P;
 })();

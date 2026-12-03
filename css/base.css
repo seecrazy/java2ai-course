@@ -49,7 +49,7 @@ a:hover{text-decoration:underline}
 .btn{
   font-family:inherit;
   font-size:15px;
-  line-height:1;
+  line-height:1.2;
   padding:10px 20px;
   border:2.5px solid var(--ink);
   background:var(--card);
@@ -62,7 +62,9 @@ a:hover{text-decoration:underline}
   display:inline-flex;
   align-items:center;
   gap:8px;
+  white-space:nowrap;
 }
+.btn svg{width:1em;height:1em;flex:0 0 auto}
 .btn:hover{transform:translateY(-2px) rotate(-.6deg)}
 .btn:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(59,58,53,.16)}
 .btn.primary{background:var(--yellow)}
@@ -107,7 +109,7 @@ a:hover{text-decoration:underline}
   .hero::after,.cover-play,.fx-wiggle,.fx-float,.fx-bob,.fx-blink,.fx-spin,.route-flag{
     animation:none!important;
   }
-  .fx-pop,.fx-fade,.fx-drop,.fx-slide-l,.fx-slide-r,.fx-grow{
+  .fx-pop,.fx-fade,.fx-drop,.fx-slide-l,.fx-slide-r,.fx-grow,.fx-drawline{
     animation-duration:.01s!important;
   }
   html{scroll-behavior:auto}

@@ -118,6 +118,10 @@
   .hero-desc{margin-left:auto;margin-right:auto}
   .hero-stats{justify-content:center}
   .hero-cta-row{flex-direction:column;gap:14px}
+  .hero-cta{
+    white-space:normal;width:100%;justify-content:center;text-align:center;
+    font-size:15px;padding:11px 16px;
+  }
   .hero-progress{flex-direction:column;gap:7px}
   /* 窄屏收起 SVG 路线图:五站在下方章节卡里本就有完整可读的列表,不硬塞横向小图 */
   .route-section{display:none}

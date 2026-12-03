@@ -106,13 +106,14 @@ function renderHome() {
     if (doneAll) {
       el('path', { d: `M${x + 20} ${y - 20} l6 6 l11 -13`, fill: 'none', stroke: '#57a05e', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     }
-    if (isCur) { /* 当前站:手绘黄笔圈 + 小旗 */
+    if (isCur) { /* 当前站:手绘黄笔圈 + 小旗(上排站点缩短旗杆防出界) */
       const ringD = J2A.V.roughClosed(J2A.V.ellipsePts(43, 43, 16, x, y), 'ring' + c.id, 3.5);
       el('path', { d: ringD, fill: 'none', stroke: 'var(--yellow)', 'stroke-width': 4, 'stroke-linecap': 'round' });
       const flag = el('g', { class: 'route-flag' });
       const fp = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); flag.appendChild(e); return e; };
-      fp('path', { d: `M${x + 12} ${y - 30} L${x + 12} ${y - 64}`, stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none' });
-      fp('path', { d: `M${x + 12} ${y - 64} L${x + 44} ${y - 55} L${x + 12} ${y - 46} Z`, fill: 'var(--red)', stroke: ink, 'stroke-width': 2.4, 'stroke-linejoin': 'round' });
+      const top = Math.max(14, y - 64);
+      fp('path', { d: `M${x + 12} ${y - 30} L${x + 12} ${top}`, stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none' });
+      fp('path', { d: `M${x + 12} ${top} L${x + 44} ${top + 9} L${x + 12} ${top + 18} Z`, fill: 'var(--red)', stroke: ink, 'stroke-width': 2.4, 'stroke-linejoin': 'round' });
     }
     const anchor = document.createElementNS('http://www.w3.org/2000/svg', 'a');
     anchor.setAttribute('href', '#chapter-' + c.id);

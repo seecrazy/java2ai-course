@@ -23,7 +23,7 @@ J2A.registerEpisode({
     /* ================= 场景 1:文字→数字 ================= */
     {
       setup(stage) {
-        V.label(stage, 't', { x: 480, y: 52, text: '模型怎么读文字?', size: 27, weight: 800 });
+        V.label(stage, 't', { x: 480, y: 64, text: '模型怎么读文字?', size: 27, weight: 800 });
         V.chip(stage, 'w1', { x: 380, y: 110, w: 200, h: 52, text: '「国王」', bg: '#e0edfa', size: 20 });
         V.arrow(stage, 'a1', { x1: 480, y1: 170, x2: 480, y2: 225, color: INK, width: 3 });
         V.chip(stage, 'oh', { x: 250, y: 235, w: 460, h: 76, text: '[0,0,0,1,0,0,0,0,0,…,0]', bg: '#f1e9d8', size: 16 });

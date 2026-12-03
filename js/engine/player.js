@@ -90,6 +90,16 @@ function renderPlayer(epId, mount) {
     });
     speedCtl.appendChild(b);
   });
+  /* radio 方向键漫游:← → 切换倍速 */
+  speedCtl.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const btns = Array.from(speedCtl.querySelectorAll('.speed-btn'));
+    const i = btns.indexOf(document.activeElement);
+    const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length;
+    btns[n].focus();
+    btns[n].click();
+  });
   controls.appendChild(bPrev); controls.appendChild(bPlay); controls.appendChild(bNext);
   controls.appendChild(zone); controls.appendChild(speedCtl);
   controls.appendChild(h('div', 'keyboard-tip', '空格 播放/暂停 · ← → 上下一段 · Esc 返回'));
@@ -130,21 +140,27 @@ function renderPlayer(epId, mount) {
   /* 进度条分段:外层为命中区,内层 .bar>.fill 承担视觉 */
   const N = ep.scenes.reduce((s, sc) => s + sc.beats.length, 0);
   const segments = [];
+  /* 用户主动 seek:同时收起结尾卡遮罩 */
+  function seekFromUI(i) {
+    endOverlay.classList.add('hidden');
+    tl.seek(i);
+  }
   for (let i = 0; i < N; i++) {
     const seg = h('div', 'progress-seg');
     const bar = h('div', 'bar');
     bar.appendChild(h('div', 'fill'));
     seg.appendChild(bar);
-    seg.addEventListener('click', () => tl.seek(i));
+    seg.addEventListener('click', () => seekFromUI(i));
     track.appendChild(seg);
     segments.push(seg);
   }
 
   /* ---------- 播放控制 ---------- */
   const saved = Math.min(savedPos, N - 1); /* 断点续播位置 */
-  function firstPlay() {
+  async function firstPlay() {
     cover.classList.add('hidden');
     J2A.fx.pop();
+    await narr.probe(); /* 确保首段不因探测未完成而被降级为静音 */
     tl.play(); /* 启动段已 seek 到 saved */
   }
   cover.addEventListener('click', firstPlay, { once: true });
@@ -152,8 +168,8 @@ function renderPlayer(epId, mount) {
     if (!cover.classList.contains('hidden')) { firstPlay(); return; }
     tl.toggle();
   });
-  bPrev.addEventListener('click', () => tl.prev());
-  bNext.addEventListener('click', () => tl.next());
+  bPrev.addEventListener('click', () => seekFromUI(tl.idx - 1));
+  bNext.addEventListener('click', () => seekFromUI(tl.idx + 1));
 
   /* ---------- 结尾卡 ---------- */
   function showEnd() {
@@ -198,6 +214,13 @@ function renderPlayer(epId, mount) {
 
   /* ---------- 启动 ---------- */
   window.__tl = tl; window.__narr = narr; /* 走查诊断用 */
+  /* 播放中轻量刷新当前段填充(音频/静音模式通用) */
+  const progTimer = setInterval(() => {
+    if (tl.state !== 'playing') return;
+    const p = tl.progress();
+    const seg = segments[p.idx];
+    if (seg) seg.querySelector('.fill').style.width = (p.inBeat * 100).toFixed(1) + '%';
+  }, 400);
   tl.load(ep);
   /* 预备画面:有断点则直接重建到上次的段落,封面/段码与之保持一致 */
   if (saved > 0) {
@@ -223,8 +246,10 @@ function renderPlayer(epId, mount) {
   return {
     destroy() {
       window.removeEventListener('keydown', onKey);
+      clearInterval(progTimer);
       tl.destroy();
       narr.stop();
+      stage.dispose(); /* 取消残余补间/计时器,避免僵尸 rAF 泄漏 */
     },
   };
 }
